@@ -19,6 +19,7 @@ namespace DefaultNamespace
             _simulatedRigidbody.centerOfMass = _centerOfMass;
 
             _simulatedRigidbody.inertiaTensor = _realRigidbody.inertiaTensor;
+            _simulatedRigidbody.inertiaTensorRotation = _realRigidbody.inertiaTensorRotation;
         }
 
         public void Update()

@@ -28,6 +28,11 @@ public class Matrix3x3
         }
     }
 
+    public Matrix3x3 inversed
+    {
+        get => ComputeInverse();
+    }
+
     public Matrix3x3()
     {
         columns = new float[3, 3];
@@ -125,5 +130,22 @@ public class Matrix3x3
             lhs[2, 0] * rhs[0, 0] + lhs[2, 1] * rhs[1, 0] + lhs[2, 2] * rhs[2, 0],
             lhs[2, 0] * rhs[0, 1] + lhs[2, 1] * rhs[1, 1] + lhs[2, 2] * rhs[2, 1],
             lhs[2, 0] * rhs[0, 2] + lhs[2, 1] * rhs[1, 2] + lhs[2, 2] * rhs[2, 2]);
+    }
+    private Matrix3x3 ComputeInverse()
+    {
+        var m = columns;
+        float d = m[0,0] * m[1,1] * m[2,2] - m[0,0] * m[2,1] * m[1,2] + m[1,0] * m[2,1] * m[0,2] -
+            m[1,0] * m[0,1] * m[2,2] + m[2,0] * m[0,1] * m[1,2] - m[2,0] * m[1,1] * m[0,2];
+        d = (d == 0) ? 1 : d;
+
+        return new Matrix3x3((m[1,1] * m[2,2] - m[1,2] * m[2,1]) / d,
+            -(m[0,1] * m[2,2] - m[0,2] * m[2,1]) / d,
+            (m[0,1] * m[1,2] - m[0,2] * m[1,1]) / d,
+            -(m[1,0] * m[2,2] - m[1,2] * m[2,0]) / d,
+            (m[0,0] * m[2,2] - m[0,2] * m[2,0]) / d,
+            -(m[0,0] * m[1,2] - m[0,2] * m[1,0]) / d,
+            (m[1,0] * m[2,1] - m[1,1] * m[2,0]) / d,
+            -(m[0,0] * m[2,1] - m[0,1] * m[2,0]) / d,
+            (m[0,0] * m[1,1] - m[0,1] * m[1,0]) / d);
     }
 }

@@ -11,6 +11,7 @@ public class RealRigidbody : MonoBehaviour, IRigidbody
     public Vector3 centerOfMass { get => _rigidbody.centerOfMass; set => _rigidbody.centerOfMass = value; }
     public bool isKinematic { get => _rigidbody.isKinematic; set => _rigidbody.isKinematic = value; }
     public Vector3 inertiaTensor { get => _rigidbody.inertiaTensor; set => _rigidbody.inertiaTensor = value; }
+    public Quaternion inertiaTensorRotation { get => _rigidbody.inertiaTensorRotation; set => _rigidbody.inertiaTensorRotation = value; }
     public Vector3 velocity { get => _rigidbody.velocity; set => _rigidbody.velocity = value; }
     public Vector3 angularVelocity { get => _rigidbody.angularVelocity; set => _rigidbody.angularVelocity = value; }
     public float drag { get => _rigidbody.drag; set => _rigidbody.drag = value; }
