@@ -37,38 +37,29 @@ public class SimulatedRigidbody : MonoBehaviour
     private Vector3 _centerOfMass;
     private Vector3 _massCenterWorldPos;
     
-    // TODO: Должен расчитываться
     private Vector3 _inertiaTensor = Vector3.one;
-    private Vector3 _inverseInertiaTensor = Vector3.one;
-
-    public Vector3 inertiaTensor
-    {
-        get => _inertiaTensor;
-        set
-        {
-            _inertiaTensor = value;
-            _inverseInertiaTensor = new Vector3(1f / _inertiaTensor.x, 1f / _inertiaTensor.y, 1f / _inertiaTensor.z);
-        }
-    }
-
     private Quaternion _inertiaTensorRotation = Quaternion.identity;
-    public Quaternion inertiaTensorRotation
-    {
-        get => _inertiaTensorRotation;
-        set
-        {
-            _inertiaTensorRotation = value;
-            _inertiaTensorRotationMatrix = new Matrix3x3(_inertiaTensorRotation);
-            _inertiaTensorMatrix = CreateInertiaTensorMatrix();
-        }
-    }
 
-    private Matrix3x3 _inertiaTensorRotationMatrix = new Matrix3x3();
+    private readonly Matrix3x3 _inertiaTensorRotationMatrix = new Matrix3x3();
+    private readonly Matrix3x3 _rotationMatrix = new Matrix3x3();
     private Matrix3x3 _inertiaTensorMatrix = new Matrix3x3();
 
     private void Awake()
     {
         worldCenterOfMass = position + centerOfMass;
+    }
+
+    public void Copy(Rigidbody rigidbody)
+    {
+        centerOfMass = rigidbody.centerOfMass;
+        mass = rigidbody.mass;
+        drag = rigidbody.drag;
+        angularDrag = rigidbody.angularDrag;
+        _inertiaTensor = rigidbody.inertiaTensor;
+        _inertiaTensorRotation = rigidbody.inertiaTensorRotation;
+        
+        _inertiaTensorRotationMatrix.MergeFrom(rigidbody.inertiaTensorRotation);
+        _inertiaTensorMatrix = CreateInertiaTensorMatrix(rigidbody.inertiaTensor, _inertiaTensorRotationMatrix);
     }
     
     public Vector3 GetPointVelocity(Vector3 point)
@@ -84,11 +75,6 @@ public class SimulatedRigidbody : MonoBehaviour
     }
 
     public void MovePosition(Vector3 position)
-    {
-        
-    }
-
-    public void ResetInertiaTensor()
     {
         
     }
@@ -112,33 +98,10 @@ public class SimulatedRigidbody : MonoBehaviour
         Debug.Log($"{angularVelocity} simulated");
     }
 
-    private Quaternion Scale(Quaternion quaternion, float s)
+    private Matrix3x3 CreateInertiaTensorMatrix(Vector3 inertia, Matrix3x3 tensorRotation)
     {
-        return new Quaternion(quaternion.x * s, quaternion.y * s, quaternion.z * s, quaternion.w * s);
-    }
-    
-    private Quaternion Add(Quaternion q1, Quaternion q)
-    {
-        return new Quaternion(q1.x + q.x, q1.y + q.y, q1.z + q.z, q1.w + q.w);
-    }
-
-    private Matrix3x3 GetInverseInertia()
-    {
-        var matrix = new Matrix3x3();
-        matrix[0, 0] = _inverseInertiaTensor.x;
-        matrix[1, 1] = _inverseInertiaTensor.y;
-        matrix[2, 2] = _inverseInertiaTensor.z;
-        return matrix;
-    }
-
-    private Matrix3x3 CreateInertiaTensorMatrix()
-    {
-        var matrix = new Matrix3x3();
-        matrix[0, 0] = _inertiaTensor.x;
-        matrix[1, 1] = _inertiaTensor.y;
-        matrix[2, 2] = _inertiaTensor.z;
-
-        var rotated = _inertiaTensorRotationMatrix * matrix * _inertiaTensorRotationMatrix.transposed;
+        var matrix = new Matrix3x3(inertia.x, 0, 0, 0, inertia.y, 0, 0, 0, inertia.z);
+        var rotated = tensorRotation * matrix * tensorRotation.transposed;
         return rotated.inversed;
     }
     
@@ -148,10 +111,8 @@ public class SimulatedRigidbody : MonoBehaviour
         velocity += _linearForce * deltaTime / mass;
         velocity *= 1f - deltaTime * drag;
 
-        //Vector3 angularAcceleration = _inverseInertiaTensor.Multiply(_torque - Vector3.Cross(angularVelocity, inertiaTensor.Multiply(angularVelocity)));
-        var R = new Matrix3x3(rotation);
-        var inverseInertia = R * _inertiaTensorMatrix * R.transposed;
-        //var inverseInertia = TransformInertiaTensor(_inverseInertiaTensor, new Matrix3x3(rotation));
+        _rotationMatrix.MergeFrom(rotation);
+        var inverseInertia = _rotationMatrix * _inertiaTensorMatrix * _rotationMatrix.transposed;
         var angularAcceleration = inverseInertia * _torque;
         angularVelocity += angularAcceleration * deltaTime;
         angularVelocity *= 1f - deltaTime * angularDrag;
@@ -178,7 +139,7 @@ public class SimulatedRigidbody : MonoBehaviour
             var quatVel = new Quaternion(pqr.x, pqr.y, pqr.z, 0);
             var result = quatVel * rotation;
 
-            result = Add(result, Scale(rotation, q));
+            result = result.Add(rotation.Scale(q));
 
             rotation = result.normalized;
         }

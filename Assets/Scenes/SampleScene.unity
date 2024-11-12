@@ -154,7 +154,7 @@ MonoBehaviour:
   _realRigidbody: {fileID: 1133683019}
   _simulatedRigidbody: {fileID: 1510697530}
   _force: {x: 500, y: 500, z: 0}
-  _forcePosition: {x: 0, y: -1, z: 0.5}
+  _forcePosition: {x: 0, y: -1, z: -5}
   _centerOfMass: {x: 0, y: 0.2, z: 0.5}
   _offsetForPointVelocity: {x: 0.5, y: 1, z: 0}
 --- !u!4 &123140897
@@ -472,9 +472,9 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1133683018}
   serializedVersion: 2
-  m_Mass: 2000
+  m_Mass: 20
   m_Drag: 0.1
-  m_AngularDrag: 0
+  m_AngularDrag: 0.05
   m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
@@ -655,13 +655,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rotation: {x: 0, y: 0, z: 0, w: 1}
-  mass: 2000
+  mass: 20
   useGravity: 0
   worldCenterOfMass: {x: 0, y: 0, z: 0}
   velocity: {x: 0, y: 0, z: 0}
   angularVelocity: {x: 0, y: 0, z: 0}
   drag: 0.1
-  angularDrag: 0
+  angularDrag: 0.05
 --- !u!4 &1510697533
 Transform:
   m_ObjectHideFlags: 0

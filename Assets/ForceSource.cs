@@ -16,10 +16,7 @@ namespace DefaultNamespace
         private void Start()
         {
             _realRigidbody.centerOfMass = _centerOfMass;
-            _simulatedRigidbody.centerOfMass = _centerOfMass;
-
-            _simulatedRigidbody.inertiaTensor = _realRigidbody.inertiaTensor;
-            _simulatedRigidbody.inertiaTensorRotation = _realRigidbody.inertiaTensorRotation;
+            _simulatedRigidbody.Copy(_realRigidbody.Rigidbody);
         }
 
         public void Update()

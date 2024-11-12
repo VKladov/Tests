@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class RealRigidbody : MonoBehaviour, IRigidbody
 {
+    public Rigidbody Rigidbody => _rigidbody;
     public Vector3 position { get => _rigidbody.position; set => _rigidbody.position = value; }
     public Quaternion rotation { get => _rigidbody.rotation; set => _rigidbody.rotation = value; }
     public float mass { get => _rigidbody.mass; set => _rigidbody.mass = value; }
