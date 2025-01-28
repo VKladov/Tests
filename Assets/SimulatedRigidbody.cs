@@ -79,16 +79,56 @@ public class SimulatedRigidbody : MonoBehaviour
         
     }
 
-    public void AddForceAtPosition(Vector3 force, Vector3 point)
+    public void AddForceAtPosition(Vector3 force, Vector3 point, ForceMode mode = ForceMode.Force)
     {
-        _linearForce += force;
-        var torque = Vector3.Cross(point - worldCenterOfMass, force);
-        _torque += torque;
+        AddLinearForce(force, mode);
+        
+        Vector3 torque = Vector3.Cross(point - worldCenterOfMass, force);
+        switch (mode)
+        {
+            case ForceMode.Force:
+                _torque += Vector3.Cross(point - worldCenterOfMass, force);
+                break;
+            case ForceMode.Acceleration:
+                _torque += Vector3.Cross(point - worldCenterOfMass, force * mass);
+                break;
+            case ForceMode.Impulse:
+                _rotationMatrix.MergeFrom(rotation);
+                var inverseInertia = _rotationMatrix * _inertiaTensorMatrix * _rotationMatrix.transposed;
+                var angularAcceleration = inverseInertia * torque;
+                angularVelocity += angularAcceleration;
+                break;
+            case ForceMode.VelocityChange:
+                _rotationMatrix.MergeFrom(rotation);
+                var inverseInertia1 = _rotationMatrix * _inertiaTensorMatrix * _rotationMatrix.transposed;
+                var angularAcceleration1 = inverseInertia1 * torque;
+                angularVelocity += angularAcceleration1 * mass;
+                break;
+        }
     }
 
-    public void AddForce(Vector3 force)
+    private void AddLinearForce(Vector3 force, ForceMode mode = ForceMode.Force)
     {
-        _linearForce += force;
+        AddForce(force, mode);
+    }
+
+    public void AddForce(Vector3 force, ForceMode mode = ForceMode.Force)
+    {
+        switch (mode)
+        {
+            case ForceMode.Force:
+                _linearForce += force;
+                break;
+            case ForceMode.Acceleration:
+                _linearForce += force * mass;
+                break;
+            case ForceMode.Impulse:
+                velocity += force / mass;
+                break;
+            case ForceMode.VelocityChange:
+                velocity += force;
+                break;
+        }
     }
 
     public void Update()

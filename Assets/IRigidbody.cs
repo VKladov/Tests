@@ -19,6 +19,6 @@ public interface IRigidbody
     public Vector3 GetPointVelocity(Vector3 position);
     public void MovePosition(Vector3 position);
     public void ResetInertiaTensor();
-    public void AddForceAtPosition(Vector3 force, Vector3 position);
+    public void AddForceAtPosition(Vector3 force, Vector3 position, ForceMode mode = ForceMode.Force);
     public void AddForce(Vector3 force);
 }
