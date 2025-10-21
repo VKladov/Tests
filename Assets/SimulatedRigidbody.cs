@@ -83,7 +83,6 @@ public class SimulatedRigidbody : MonoBehaviour
     {
         AddLinearForce(force, mode);
         
-        Vector3 torque = Vector3.Cross(point - worldCenterOfMass, force);
         switch (mode)
         {
             case ForceMode.Force:
@@ -93,16 +92,12 @@ public class SimulatedRigidbody : MonoBehaviour
                 _torque += Vector3.Cross(point - worldCenterOfMass, force * mass);
                 break;
             case ForceMode.Impulse:
-                _rotationMatrix.MergeFrom(rotation);
-                var inverseInertia = _rotationMatrix * _inertiaTensorMatrix * _rotationMatrix.transposed;
-                var angularAcceleration = inverseInertia * torque;
-                angularVelocity += angularAcceleration;
-                break;
             case ForceMode.VelocityChange:
                 _rotationMatrix.MergeFrom(rotation);
-                var inverseInertia1 = _rotationMatrix * _inertiaTensorMatrix * _rotationMatrix.transposed;
-                var angularAcceleration1 = inverseInertia1 * torque;
-                angularVelocity += angularAcceleration1 * mass;
+                Vector3 torque = Vector3.Cross(point - worldCenterOfMass, force);
+                Matrix3x3 inverseInertia = _rotationMatrix * _inertiaTensorMatrix * _rotationMatrix.transposed;
+                Vector3 angularAcceleration = inverseInertia * torque;
+                angularVelocity += angularAcceleration * (mode == ForceMode.VelocityChange ? mass : 1f);
                 break;
         }
     }
@@ -131,6 +126,70 @@ public class SimulatedRigidbody : MonoBehaviour
         }
     }
 
+    private Vector3 _angularAcceleration = Vector3.zero;
+    
+    public void AddTorque(Vector3 torque, ForceMode mode = ForceMode.Force)
+    {
+        switch (mode)
+        {
+            case ForceMode.Acceleration:
+                _angularAcceleration += torque;
+                return;
+            case ForceMode.Force:
+            {
+                Vector3 localTorque = InverseTransformDirection(torque);
+                Vector3 torqueInInertia = Quaternion.Inverse(_inertiaTensorRotation) * localTorque;
+                Vector3 angularAccelerationInInertia = new Vector3(
+                    torqueInInertia.x / _inertiaTensor.x, 
+                    torqueInInertia.y / _inertiaTensor.y, 
+                    torqueInInertia.z / _inertiaTensor.z);
+                angularAccelerationInInertia = _inertiaTensorRotation * angularAccelerationInInertia;
+                Vector3 angularAcceleration = TransformDirection(angularAccelerationInInertia);
+                _angularAcceleration += angularAcceleration;
+                return;
+            }
+            case ForceMode.Impulse:
+            case ForceMode.VelocityChange:
+            {
+                throw new Exception($"{mode} is not supported");
+            }
+        }
+    }
+
+    public void AddRelativeTorque(Vector3 relativeTorque, ForceMode mode = ForceMode.Force)
+    {
+        switch (mode)
+        {
+            case ForceMode.Force:
+            {
+                Vector3 worldTorque = TransformDirection(relativeTorque);
+                AddTorque(worldTorque, mode);
+                break;
+            }
+            case ForceMode.Acceleration:
+            {
+                Vector3 angularAcceleration = TransformDirection(relativeTorque);
+                _angularAcceleration += angularAcceleration;
+                break;
+            }
+            case ForceMode.Impulse:
+            case ForceMode.VelocityChange:
+            {
+                throw new Exception($"{mode} is not supported");
+            }
+        }
+    }
+
+    private Vector3 TransformDirection(Vector3 localVector)
+    {
+        return rotation * localVector;
+    }
+
+    private Vector3 InverseTransformDirection(Vector3 worldVector)
+    {
+        return Quaternion.Inverse(rotation) * worldVector;
+    }
+
     public void Update()
     {
         transform.position = position;
@@ -153,7 +212,7 @@ public class SimulatedRigidbody : MonoBehaviour
 
         _rotationMatrix.MergeFrom(rotation);
         var inverseInertia = _rotationMatrix * _inertiaTensorMatrix * _rotationMatrix.transposed;
-        var angularAcceleration = inverseInertia * _torque;
+        var angularAcceleration = inverseInertia * _torque + _angularAcceleration;
         angularVelocity += angularAcceleration * deltaTime;
         angularVelocity *= 1f - deltaTime * angularDrag;
 
@@ -188,6 +247,7 @@ public class SimulatedRigidbody : MonoBehaviour
         position = GetObjectPosition(worldCenterOfMass, rotation);
         _linearForce = Vector3.zero;
         _torque = Vector3.zero;
+        _angularAcceleration = Vector3.zero;
     }
 
     private Vector3 GetObjectPosition(Vector3 massCenterPos, Quaternion rotation)

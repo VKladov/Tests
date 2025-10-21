@@ -1,0 +1,264 @@
+fileFormatVersion: 2
+guid: bab6e11ad42406c4f990663d1b6ef431
+ModelImporter:
+  serializedVersion: 22200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_001
+    second: {fileID: 2100000, guid: b90407e1e22efa744b6bf3cb5e0a4592, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_002
+    second: {fileID: 2100000, guid: 11cd11aad06b33d4dbccf38bb91b1fa1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_003
+    second: {fileID: 2100000, guid: aa532f6a383731342974aa28ca0e0f30, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_004
+    second: {fileID: 2100000, guid: 85832c0c26d737249b4f7de394019870, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_005
+    second: {fileID: 2100000, guid: 3e50f8f7e7d5449458b0eaefdb3c3d0c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_006
+    second: {fileID: 2100000, guid: d258152df1fb9d847beac959dda83a21, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_007
+    second: {fileID: 2100000, guid: 3a610c13ea7c6444a9255347b24f3ae0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_008
+    second: {fileID: 2100000, guid: 5c46022e207696141b597b6d473b620d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_009
+    second: {fileID: 2100000, guid: e748392c1d0cbaf4f9c23162763cfd0f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_010
+    second: {fileID: 2100000, guid: 27658dba9757917428395269457a4e93, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_011
+    second: {fileID: 2100000, guid: 608d3a2cc38c1944486c32ef451f1440, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_012
+    second: {fileID: 2100000, guid: ad9be68792cf38141a989db450920ec0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_013
+    second: {fileID: 2100000, guid: d5dec7b9b665aa245980c7bea01de78d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_014
+    second: {fileID: 2100000, guid: 3e79d212b4c456d4c80621a30ac468b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_015
+    second: {fileID: 2100000, guid: 4122a03dcead7e342b82e508a353cb1f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_016
+    second: {fileID: 2100000, guid: 480ab40ef236d5a40985e0cf0e058e29, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_017
+    second: {fileID: 2100000, guid: 9726c48f0af98e14bb2d09d38c9469e5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_018
+    second: {fileID: 2100000, guid: f7864dfb21a798a43ab6a6c97c27c49a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_019
+    second: {fileID: 2100000, guid: 6ea1080fc2f094449ae047260bca2dee, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_020
+    second: {fileID: 2100000, guid: dddfa37dd8e9e40459a7880048eab20f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_021
+    second: {fileID: 2100000, guid: 8753929fc1dc99447b56c5ca0c753ba0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_022
+    second: {fileID: 2100000, guid: addf6cc4cdc241b4a8c8fdfd4e8fa1c3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_023
+    second: {fileID: 2100000, guid: 700e451d88eb5b94c986b066519721ca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_024
+    second: {fileID: 2100000, guid: 9778f95c4288b544f8eba9701445f099, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_025
+    second: {fileID: 2100000, guid: 8f947ae088c25c84481a86feca26e477, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_026
+    second: {fileID: 2100000, guid: 0a5e633c3ef6822458ab55c8df5625f1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_027
+    second: {fileID: 2100000, guid: a340e1c613d796c47b497f4a7fb9bff9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_028
+    second: {fileID: 2100000, guid: 6c82168ec9627754c990aefd56ed1d31, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_029
+    second: {fileID: 2100000, guid: 802e828fc7e4a7844b53e09007afea08, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_030
+    second: {fileID: 2100000, guid: 354f992ab03517d4b86ddcdbb3950f65, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: dbl_Porsche Ca_031
+    second: {fileID: 2100000, guid: ae90a4b54ef5c5a428397ee153d0c53f, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 1
+    importLights: 1
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 1
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

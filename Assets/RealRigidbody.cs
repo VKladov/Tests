@@ -36,14 +36,24 @@ public class RealRigidbody : MonoBehaviour, IRigidbody
         _rigidbody.ResetInertiaTensor();
     }
 
-    public void AddForceAtPosition(Vector3 force, Vector3 position)
+    public void AddForceAtPosition(Vector3 force, Vector3 position, ForceMode mode = ForceMode.Force)
     {
-        _rigidbody.AddForceAtPosition(force, position);
+        _rigidbody.AddForceAtPosition(force, position, mode);
     }
 
     public void AddForce(Vector3 force)
     {
         _rigidbody.AddForce(force);
+    }
+
+    public void AddTorque(Vector3 force, ForceMode mode = ForceMode.Force)
+    {
+        _rigidbody.AddTorque(force, mode);
+    }
+
+    public void AddRelativeTorque(Vector3 force, ForceMode mode = ForceMode.Force)
+    {
+        _rigidbody.AddRelativeTorque(force, mode);
     }
 
     private void Update()
